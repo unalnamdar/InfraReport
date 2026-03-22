@@ -1,3 +1,4 @@
+import { useReports } from "@/context/ReportContext";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
@@ -15,17 +16,34 @@ import {
   View,
 } from "react-native";
 import { theme } from "../constants/theme";
-import { useReports } from "../context/ReportContext";
 
 const CATEGORIES = [
-  { id: "yol", label: "Yol / Kaldırım", icon: "car" as const },
-  { id: "su", label: "Su / Kanalizasyon", icon: "water" as const },
-  { id: "elektrik", label: "Elektrik", icon: "flash" as const },
-  { id: "bina", label: "Bina / Yapı", icon: "business" as const },
-  { id: "park", label: "Park / Yeşil Alan", icon: "leaf" as const },
-  { id: "cop", label: "Çöp / Temizlik", icon: "trash" as const },
-  { id: "gaz", label: "Doğalgaz", icon: "flame" as const },
-  { id: "diger", label: "Diğer", icon: "ellipsis-horizontal" as const },
+  { id: "road_damage", label: "Yol Hasarı", icon: "car" as const },
+  {
+    id: "sidewalk_damage",
+    label: "Kaldırım Hasarı",
+    icon: "footsteps" as const,
+  },
+  { id: "waste", label: "Çöp / Atık", icon: "trash" as const },
+  { id: "pollution", label: "Çevre Kirliliği", icon: "cloud" as const },
+  { id: "green_space", label: "Yeşil Alan", icon: "leaf" as const },
+  { id: "lighting", label: "Aydınlatma", icon: "flashlight" as const },
+  { id: "traffic_sign", label: "Trafik İşareti", icon: "warning" as const },
+  { id: "sewage_water", label: "Kanalizasyon / Su", icon: "water" as const },
+  { id: "infrastructure", label: "Altyapı", icon: "construct" as const },
+  { id: "vandalism", label: "Vandalizm", icon: "hammer" as const },
+  { id: "stray_animal", label: "Başıboş Hayvan", icon: "bug" as const },
+  {
+    id: "natural_disaster",
+    label: "Doğal Afet",
+    icon: "thunderstorm" as const,
+  },
+  {
+    id: "normal",
+    label: "Normal / Diğer",
+    icon: "ellipsis-horizontal" as const,
+  },
+  { id: "irrelevant", label: "İlgisiz", icon: "close-circle" as const },
 ];
 
 export default function ReportScreen() {

@@ -774,8 +774,8 @@
             "https://www.manisadenge.com/images/haber/kirik-ve-dokuk-kaldirimlar-165833-20230609.jpg",
           description:
             "Kaldırımda büyük çökme var, yayalar tehlikeli şekilde yoldan yürümek zorunda kalıyor. Acil müdahale gerekli.",
-          category: "yol",
-          categoryLabel: "Yol / Kaldırım",
+          category: "sidewalk_damage",
+          categoryLabel: "Kaldırım Hasarı",
           latitude: 39.9255,
           longitude: 32.8662,
           address: "Kızılay, Atatürk Bulvarı, Ankara",
@@ -790,8 +790,8 @@
             "https://static.birgun.net/resim/haber-detay-resim/2022/01/06/kanalizasyon-sorunu-halki-birlestirdi-964533-5.jpg",
           description:
             "Su borusu sızıntısı yapıyor, kaldırımda su birikintisi oluşmuş. Çevre sakinleri rahatsız.",
-          category: "su",
-          categoryLabel: "Su / Kanalizasyon",
+          category: "sewage_water",
+          categoryLabel: "Kanalizasyon / Su",
           latitude: 39.9412,
           longitude: 32.8543,
           address: "Çankaya, Tunalı Hilmi Cad., Ankara",
@@ -806,8 +806,8 @@
             "https://images.caxton.co.za/wp-content/uploads/sites/44/2022/09/2129108973_650474f5db_b-780x470.jpg",
           description:
             "Sokak lambası arızalı, gece karanlık ve tehlikeli oluyor. Birçok kişi şikayetçi.",
-          category: "elektrik",
-          categoryLabel: "Elektrik",
+          category: "lighting",
+          categoryLabel: "Aydınlatma",
           latitude: 39.9334,
           longitude: 32.8597,
           address: "Bahçelievler, 7. Cadde, Ankara",
@@ -822,8 +822,8 @@
             "https://cdnuploads.aa.com.tr/uploads/Contents/2024/11/16/thumbs_b_c_aa6bf9a04c32e21492e70d2350a49950.jpg?v=210156",
           description:
             "Çöp konteyneri taşmış, etrafta çöpler dağılmış durumda. Koku ve sağlık sorunu yaratıyor.",
-          category: "cop",
-          categoryLabel: "Çöp / Temizlik",
+          category: "waste",
+          categoryLabel: "Çöp / Atık",
           latitude: 39.9198,
           longitude: 32.8543,
           address: "Ayrancı, Hoşdere Cad., Ankara",
@@ -837,8 +837,8 @@
           image:
             "https://gundemartvincom.teimg.com/crop/1280x720/gundemartvin-com/uploads/2024/11/medya/kasim-2024/park-3.jpeg",
           description: "Parktaki bank kırık, oturanlar için tehlikeli durumda.",
-          category: "park",
-          categoryLabel: "Park / Yeşil Alan",
+          category: "green_space",
+          categoryLabel: "Yeşil Alan",
           latitude: 39.945,
           longitude: 32.848,
           address: "Kavaklıdere, Kuğulu Park, Ankara",
@@ -853,8 +853,8 @@
             "https://www.manisadenge.com/images/haber/kirik-ve-dokuk-kaldirimlar-165833-20230609.jpg",
           description:
             "Ana cadde üzerinde derin çukur oluşmuş, araçlar hasar görüyor.",
-          category: "yol",
-          categoryLabel: "Yol / Kaldırım",
+          category: "road_damage",
+          categoryLabel: "Yol Hasarı",
           latitude: 39.93,
           longitude: 32.87,
           address: "Yenişehir, Mevlana Bulvarı, Ankara",
@@ -869,8 +869,8 @@
             "https://static.birgun.net/resim/haber-detay-resim/2022/01/06/kanalizasyon-sorunu-halki-birlestirdi-964533-5.jpg",
           description:
             "Kanalizasyon tıkanmış, sokaklarda pis su akıyor. Acil müdahale şart.",
-          category: "su",
-          categoryLabel: "Su / Kanalizasyon",
+          category: "sewage_water",
+          categoryLabel: "Kanalizasyon / Su",
           latitude: 39.95,
           longitude: 32.84,
           address: "Etlik, Keçiören, Ankara",
@@ -1136,14 +1136,20 @@
       </select>
       <select class="filter-select" id="filter-category">
         <option value="all" ${state.filterCategory === "all" ? "selected" : ""}>Tüm Kategoriler</option>
-        <option value="yol" ${state.filterCategory === "yol" ? "selected" : ""}>Yol / Kaldırım</option>
-        <option value="su" ${state.filterCategory === "su" ? "selected" : ""}>Su / Kanalizasyon</option>
-        <option value="elektrik" ${state.filterCategory === "elektrik" ? "selected" : ""}>Elektrik</option>
-        <option value="bina" ${state.filterCategory === "bina" ? "selected" : ""}>Bina / Yapı</option>
-        <option value="park" ${state.filterCategory === "park" ? "selected" : ""}>Park / Yeşil Alan</option>
-        <option value="cop" ${state.filterCategory === "cop" ? "selected" : ""}>Çöp / Temizlik</option>
-        <option value="gaz" ${state.filterCategory === "gaz" ? "selected" : ""}>Doğalgaz</option>
-        <option value="diger" ${state.filterCategory === "diger" ? "selected" : ""}>Diğer</option>
+        <option value="road_damage" ${state.filterCategory === "road_damage" ? "selected" : ""}>Yol Hasarı</option>
+        <option value="sidewalk_damage" ${state.filterCategory === "sidewalk_damage" ? "selected" : ""}>Kaldırım Hasarı</option>
+        <option value="waste" ${state.filterCategory === "waste" ? "selected" : ""}>Çöp / Atık</option>
+        <option value="pollution" ${state.filterCategory === "pollution" ? "selected" : ""}>Çevre Kirliliği</option>
+        <option value="green_space" ${state.filterCategory === "green_space" ? "selected" : ""}>Yeşil Alan</option>
+        <option value="lighting" ${state.filterCategory === "lighting" ? "selected" : ""}>Aydınlatma</option>
+        <option value="traffic_sign" ${state.filterCategory === "traffic_sign" ? "selected" : ""}>Trafik İşareti</option>
+        <option value="sewage_water" ${state.filterCategory === "sewage_water" ? "selected" : ""}>Kanalizasyon / Su</option>
+        <option value="infrastructure" ${state.filterCategory === "infrastructure" ? "selected" : ""}>Altyapı</option>
+        <option value="vandalism" ${state.filterCategory === "vandalism" ? "selected" : ""}>Vandalizm</option>
+        <option value="stray_animal" ${state.filterCategory === "stray_animal" ? "selected" : ""}>Başıboş Hayvan</option>
+        <option value="natural_disaster" ${state.filterCategory === "natural_disaster" ? "selected" : ""}>Doğal Afet</option>
+        <option value="normal" ${state.filterCategory === "normal" ? "selected" : ""}>Normal / Diğer</option>
+        <option value="irrelevant" ${state.filterCategory === "irrelevant" ? "selected" : ""}>İlgisiz</option>
       </select>
       <select class="filter-select" id="filter-criticality">
         <option value="all" ${state.filterCriticality === "all" ? "selected" : ""}>Tüm Aciliyetler</option>
@@ -1302,14 +1308,20 @@
           if (!mapEl) return;
 
           const catColors = {
-            yol: "#E8651A",
-            su: "#0288D1",
-            elektrik: "#E8A317",
-            bina: "#7B1FA2",
-            park: "#0D9E4F",
-            cop: "#5D4037",
-            gaz: "#D32F2F",
-            diger: "#8E95A8",
+            road_damage: "#E8651A",
+            sidewalk_damage: "#D84315",
+            waste: "#5D4037",
+            pollution: "#6A1B9A",
+            green_space: "#0D9E4F",
+            lighting: "#E8A317",
+            traffic_sign: "#C62828",
+            sewage_water: "#0288D1",
+            infrastructure: "#455A64",
+            vandalism: "#AD1457",
+            stray_animal: "#8D6E63",
+            natural_disaster: "#D32F2F",
+            normal: "#8E95A8",
+            irrelevant: "#BDBDBD",
           };
 
           const critColors = {

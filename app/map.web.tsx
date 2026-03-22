@@ -6,14 +6,20 @@ import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 const CATEGORY_COLORS: Record<string, string> = {
-  yol: "#E8651A",
-  su: "#0288D1",
-  elektrik: "#E8A317",
-  bina: "#7B1FA2",
-  park: "#0D9E4F",
-  cop: "#5D4037",
-  gaz: "#D32F2F",
-  diger: "#8E95A8",
+  road_damage: "#E8651A",
+  sidewalk_damage: "#D84315",
+  waste: "#5D4037",
+  pollution: "#6A1B9A",
+  green_space: "#0D9E4F",
+  lighting: "#E8A317",
+  traffic_sign: "#C62828",
+  sewage_water: "#0288D1",
+  infrastructure: "#455A64",
+  vandalism: "#AD1457",
+  stray_animal: "#8D6E63",
+  natural_disaster: "#D32F2F",
+  normal: "#8E95A8",
+  irrelevant: "#BDBDBD",
 };
 
 export default function MapScreen() {

@@ -19,7 +19,10 @@ export default function RootLayout() {
           headerShadowVisible: false,
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="index"
+          options={{ headerShown: false, title: "Ana Sayfa" }}
+        />
         <Stack.Screen name="report" options={{ title: "Sorun Bildir" }} />
         <Stack.Screen
           name="history"

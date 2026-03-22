@@ -7,14 +7,37 @@ import { Dimensions, StyleSheet, Text, View } from "react-native";
 import MapView, { Callout, Marker } from "react-native-maps";
 
 const CATEGORY_COLORS: Record<string, string> = {
-  yol: "#E8651A",
-  su: "#0288D1",
-  elektrik: "#E8A317",
-  bina: "#7B1FA2",
-  park: "#0D9E4F",
-  cop: "#5D4037",
-  gaz: "#D32F2F",
-  diger: "#8E95A8",
+  road_damage: "#E8651A",
+  sidewalk_damage: "#D84315",
+  waste: "#5D4037",
+  pollution: "#6A1B9A",
+  green_space: "#0D9E4F",
+  lighting: "#E8A317",
+  traffic_sign: "#C62828",
+  sewage_water: "#0288D1",
+  infrastructure: "#455A64",
+  vandalism: "#AD1457",
+  stray_animal: "#8D6E63",
+  natural_disaster: "#D32F2F",
+  normal: "#8E95A8",
+  irrelevant: "#BDBDBD",
+};
+
+const CATEGORY_LABELS: Record<string, string> = {
+  road_damage: "Yol Hasarı",
+  sidewalk_damage: "Kaldırım Hasarı",
+  waste: "Çöp / Atık",
+  pollution: "Çevre Kirliliği",
+  green_space: "Yeşil Alan",
+  lighting: "Aydınlatma",
+  traffic_sign: "Trafik İşareti",
+  sewage_water: "Kanalizasyon / Su",
+  infrastructure: "Altyapı",
+  vandalism: "Vandalizm",
+  stray_animal: "Başıboş Hayvan",
+  natural_disaster: "Doğal Afet",
+  normal: "Normal / Diğer",
+  irrelevant: "İlgisiz",
 };
 
 export default function MapScreen() {
@@ -94,7 +117,9 @@ export default function MapScreen() {
           {Object.entries(CATEGORY_COLORS).map(([key, color]) => (
             <View key={key} style={styles.legendItem}>
               <View style={[styles.legendDot, { backgroundColor: color }]} />
-              <Text style={styles.legendLabel}>{key}</Text>
+              <Text style={styles.legendLabel}>
+                {CATEGORY_LABELS[key] || key}
+              </Text>
             </View>
           ))}
         </View>
@@ -137,11 +162,7 @@ const styles = StyleSheet.create({
   legendGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   legendItem: { flexDirection: "row", alignItems: "center", gap: 4 },
   legendDot: { width: 8, height: 8, borderRadius: 4 },
-  legendLabel: {
-    fontSize: 11,
-    color: theme.colors.text,
-    textTransform: "capitalize",
-  },
+  legendLabel: { fontSize: 11, color: theme.colors.text },
   emptyContainer: {
     flex: 1,
     backgroundColor: theme.colors.background,
