@@ -19,7 +19,6 @@
         padding: 0;
         box-sizing: border-box;
       }
-
       :root {
         --primary: #005baa;
         --primary-dark: #003f7a;
@@ -44,8 +43,11 @@
         --low: #0d9e4f;
         --shadow: rgba(0, 43, 91, 0.08);
         --radius: 12px;
+        --review-color: #7b1fa2;
+        --review-bg: #f3e5f5;
+        --emergency-color: #c62828;
+        --emergency-bg: #ffebee;
       }
-
       body {
         font-family: "Plus Jakarta Sans", sans-serif;
         background: var(--bg);
@@ -53,7 +55,129 @@
         min-height: 100vh;
       }
 
-      /* TOP BAR */
+      /* LOGIN */
+      .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark) 0%,
+          var(--primary) 100%
+        );
+      }
+      .login-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        width: 420px;
+        max-width: 90vw;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+      .login-logo {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .login-logo-text {
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--primary-dark);
+        letter-spacing: 3px;
+      }
+      .login-logo-sub {
+        font-size: 13px;
+        color: var(--text-tertiary);
+        margin-top: 4px;
+      }
+      .login-field {
+        margin-bottom: 16px;
+      }
+      .login-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .login-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+      }
+      .login-input:focus {
+        border-color: var(--primary);
+      }
+      .login-role-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+      .login-role-option {
+        padding: 14px 16px;
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .login-role-option:hover {
+        border-color: var(--primary);
+        background: var(--primary-light);
+      }
+      .login-role-option.selected {
+        border-color: var(--primary);
+        background: var(--primary-light);
+      }
+      .login-role-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+      .login-role-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .login-role-desc {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        margin-top: 2px;
+      }
+      .login-btn {
+        width: 100%;
+        padding: 14px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .login-btn:hover {
+        background: var(--primary-dark);
+      }
+      .login-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* TOPBAR */
       .topbar {
         background: var(--primary-dark);
         padding: 0 32px;
@@ -65,13 +189,11 @@
         top: 0;
         z-index: 1000;
       }
-
       .topbar-left {
         display: flex;
         align-items: center;
         gap: 12px;
       }
-
       .topbar-logo {
         background: white;
         color: var(--primary-dark);
@@ -81,31 +203,26 @@
         padding: 4px 10px;
         border-radius: 6px;
       }
-
       .topbar-divider {
         width: 1px;
         height: 24px;
         background: rgba(255, 255, 255, 0.25);
       }
-
       .topbar-title {
         color: rgba(255, 255, 255, 0.85);
         font-size: 14px;
         font-weight: 500;
       }
-
       .topbar-right {
         display: flex;
         align-items: center;
         gap: 16px;
       }
-
       .topbar-user {
         color: rgba(255, 255, 255, 0.9);
         font-size: 13px;
         font-weight: 500;
       }
-
       .topbar-badge {
         background: var(--danger);
         color: white;
@@ -113,6 +230,26 @@
         font-weight: 700;
         padding: 2px 8px;
         border-radius: 12px;
+      }
+      .topbar-role-badge {
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .topbar-logout {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .topbar-logout:hover {
+        background: rgba(255, 255, 255, 0.25);
       }
 
       /* NAV TABS */
@@ -123,7 +260,6 @@
         display: flex;
         gap: 0;
       }
-
       .nav-tab {
         padding: 14px 20px;
         font-size: 13px;
@@ -134,35 +270,34 @@
         transition: all 0.2s;
         user-select: none;
       }
-
       .nav-tab:hover {
         color: var(--primary);
       }
-
       .nav-tab.active {
         color: var(--primary);
         border-bottom-color: var(--primary);
       }
 
-      .nav-tab-icon {
-        margin-right: 6px;
-      }
-
-      /* MAIN CONTENT */
+      /* MAIN */
       .main {
         padding: 24px 32px;
         max-width: 1400px;
         margin: 0 auto;
       }
 
-      /* STATS GRID */
+      /* STATS */
       .stats-grid {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
         gap: 16px;
         margin-bottom: 24px;
       }
-
+      .stats-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stats-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
       .stat-card {
         background: white;
         border-radius: var(--radius);
@@ -171,7 +306,6 @@
         position: relative;
         overflow: hidden;
       }
-
       .stat-card::before {
         content: "";
         position: absolute;
@@ -180,7 +314,6 @@
         width: 4px;
         height: 100%;
       }
-
       .stat-card.total::before {
         background: var(--primary);
       }
@@ -196,7 +329,12 @@
       .stat-card.critical::before {
         background: var(--critical);
       }
-
+      .stat-card.review-dept::before {
+        background: var(--review-color);
+      }
+      .stat-card.emergency-dept::before {
+        background: var(--emergency-color);
+      }
       .stat-label {
         font-size: 12px;
         font-weight: 600;
@@ -205,12 +343,10 @@
         letter-spacing: 0.5px;
         margin-bottom: 8px;
       }
-
       .stat-number {
         font-size: 32px;
         font-weight: 800;
       }
-
       .stat-card.total .stat-number {
         color: var(--primary);
       }
@@ -226,6 +362,12 @@
       .stat-card.critical .stat-number {
         color: var(--critical);
       }
+      .stat-card.review-dept .stat-number {
+        color: var(--review-color);
+      }
+      .stat-card.emergency-dept .stat-number {
+        color: var(--emergency-color);
+      }
 
       /* FILTERS */
       .filters-bar {
@@ -239,14 +381,12 @@
         box-shadow: 0 1px 4px var(--shadow);
         flex-wrap: wrap;
       }
-
       .filter-label {
         font-size: 13px;
         font-weight: 700;
         color: var(--text-secondary);
         margin-right: 4px;
       }
-
       .filter-select {
         padding: 8px 12px;
         border: 1px solid var(--border);
@@ -258,11 +398,9 @@
         cursor: pointer;
         outline: none;
       }
-
       .filter-select:focus {
         border-color: var(--primary);
       }
-
       .filter-search {
         flex: 1;
         min-width: 200px;
@@ -274,7 +412,6 @@
         outline: none;
         background: var(--bg);
       }
-
       .filter-search:focus {
         border-color: var(--primary);
       }
@@ -286,16 +423,13 @@
         box-shadow: 0 1px 4px var(--shadow);
         overflow: hidden;
       }
-
       table {
         width: 100%;
         border-collapse: collapse;
       }
-
       thead {
         background: #f7f8fa;
       }
-
       th {
         text-align: left;
         padding: 12px 16px;
@@ -306,25 +440,21 @@
         letter-spacing: 0.5px;
         border-bottom: 1px solid var(--border);
       }
-
       td {
         padding: 14px 16px;
         font-size: 13px;
         border-bottom: 1px solid #f0f1f3;
         vertical-align: middle;
       }
-
       tr:hover {
         background: #fafbfc;
       }
-
       .report-image {
         width: 56px;
         height: 40px;
         border-radius: 6px;
         object-fit: cover;
       }
-
       .report-desc {
         max-width: 250px;
         overflow: hidden;
@@ -332,7 +462,6 @@
         white-space: nowrap;
         color: var(--text);
       }
-
       .report-address {
         font-size: 11px;
         color: var(--text-tertiary);
@@ -349,7 +478,6 @@
         font-size: 11px;
         font-weight: 700;
       }
-
       .badge-beklemede {
         background: var(--warning-bg);
         color: var(--warning);
@@ -362,7 +490,6 @@
         background: var(--success-bg);
         color: var(--success);
       }
-
       .badge-kritik {
         background: var(--danger-bg);
         color: var(--critical);
@@ -379,15 +506,48 @@
         background: var(--success-bg);
         color: var(--low);
       }
-
+      .badge-review {
+        background: var(--review-bg);
+        color: var(--review-color);
+      }
+      .badge-emergency {
+        background: var(--emergency-bg);
+        color: var(--emergency-color);
+      }
+      .badge-onaylandi {
+        background: var(--success-bg);
+        color: var(--success);
+      }
+      .badge-reddedildi {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+      .badge-iletildi {
+        background: var(--emergency-bg);
+        color: var(--emergency-color);
+      }
       .badge-dot {
         width: 6px;
         height: 6px;
         border-radius: 50%;
         display: inline-block;
       }
+      .confidence-bar {
+        width: 60px;
+        height: 6px;
+        background: var(--border);
+        border-radius: 3px;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 6px;
+        overflow: hidden;
+      }
+      .confidence-fill {
+        height: 100%;
+        border-radius: 3px;
+      }
 
-      /* ACTION BUTTONS */
+      /* BUTTONS */
       .btn {
         padding: 6px 12px;
         border-radius: 6px;
@@ -398,26 +558,14 @@
         border: 1px solid transparent;
         transition: all 0.15s;
       }
-
       .btn-status {
         background: var(--primary-light);
         color: var(--primary);
-        border-color: transparent;
       }
       .btn-status:hover {
         background: var(--primary);
         color: white;
       }
-
-      .btn-note {
-        background: var(--info-bg);
-        color: var(--info);
-      }
-      .btn-note:hover {
-        background: var(--info);
-        color: white;
-      }
-
       .btn-delete {
         background: var(--danger-bg);
         color: var(--danger);
@@ -426,22 +574,52 @@
         background: var(--danger);
         color: white;
       }
-
+      .btn-approve {
+        background: var(--success-bg);
+        color: var(--success);
+      }
+      .btn-approve:hover {
+        background: var(--success);
+        color: white;
+      }
+      .btn-reject {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+      .btn-reject:hover {
+        background: var(--danger);
+        color: white;
+      }
+      .btn-correct {
+        background: var(--warning-bg);
+        color: var(--warning);
+      }
+      .btn-correct:hover {
+        background: var(--warning);
+        color: white;
+      }
+      .btn-emergency {
+        background: var(--emergency-bg);
+        color: var(--emergency-color);
+        font-weight: 700;
+      }
+      .btn-emergency:hover {
+        background: var(--emergency-color);
+        color: white;
+      }
+      .btn-forward {
+        background: var(--emergency-bg);
+        color: var(--emergency-color);
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+      .btn-forward:hover {
+        background: var(--emergency-color);
+        color: white;
+      }
       .actions-cell {
         display: flex;
         gap: 6px;
-      }
-
-      /* STATUS SELECT */
-      .status-select {
-        padding: 4px 8px;
-        border-radius: 6px;
-        font-size: 12px;
-        font-weight: 600;
-        font-family: inherit;
-        border: 1px solid var(--border);
-        cursor: pointer;
-        outline: none;
       }
 
       /* MODAL */
@@ -455,7 +633,6 @@
         z-index: 2000;
         animation: fadeIn 0.15s;
       }
-
       @keyframes fadeIn {
         from {
           opacity: 0;
@@ -464,18 +641,16 @@
           opacity: 1;
         }
       }
-
       .modal {
         background: white;
         border-radius: 16px;
-        width: 520px;
+        width: 560px;
         max-width: 90vw;
         max-height: 85vh;
         overflow-y: auto;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
         animation: slideUp 0.2s;
       }
-
       @keyframes slideUp {
         from {
           transform: translateY(20px);
@@ -486,7 +661,6 @@
           opacity: 1;
         }
       }
-
       .modal-header {
         padding: 20px 24px;
         border-bottom: 1px solid var(--border);
@@ -494,12 +668,10 @@
         align-items: center;
         justify-content: space-between;
       }
-
       .modal-title {
         font-size: 17px;
         font-weight: 700;
       }
-
       .modal-close {
         width: 32px;
         height: 32px;
@@ -513,15 +685,12 @@
         justify-content: center;
         color: var(--text-secondary);
       }
-
       .modal-close:hover {
         background: var(--border);
       }
-
       .modal-body {
         padding: 24px;
       }
-
       .modal-image {
         width: 100%;
         height: 200px;
@@ -529,20 +698,17 @@
         border-radius: 10px;
         margin-bottom: 16px;
       }
-
       .modal-info-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 12px;
         margin-bottom: 20px;
       }
-
       .modal-info-item {
         background: var(--bg);
         padding: 12px;
         border-radius: 8px;
       }
-
       .modal-info-label {
         font-size: 11px;
         font-weight: 700;
@@ -551,13 +717,11 @@
         letter-spacing: 0.5px;
         margin-bottom: 4px;
       }
-
       .modal-info-value {
         font-size: 14px;
         font-weight: 600;
         color: var(--text);
       }
-
       .modal-desc {
         font-size: 14px;
         line-height: 1.6;
@@ -567,7 +731,6 @@
         background: var(--bg);
         border-radius: 8px;
       }
-
       .modal-section-title {
         font-size: 12px;
         font-weight: 700;
@@ -576,8 +739,8 @@
         letter-spacing: 0.5px;
         margin-bottom: 8px;
       }
-
-      .modal-status-select {
+      .modal-status-select,
+      .modal-unit-select {
         width: 100%;
         padding: 10px 14px;
         border: 1px solid var(--border);
@@ -589,7 +752,6 @@
         outline: none;
         margin-bottom: 16px;
       }
-
       .modal-textarea {
         width: 100%;
         min-height: 100px;
@@ -602,12 +764,11 @@
         outline: none;
         margin-bottom: 16px;
       }
-
       .modal-textarea:focus,
-      .modal-status-select:focus {
+      .modal-status-select:focus,
+      .modal-unit-select:focus {
         border-color: var(--primary);
       }
-
       .modal-footer {
         padding: 16px 24px;
         border-top: 1px solid var(--border);
@@ -615,7 +776,6 @@
         justify-content: flex-end;
         gap: 8px;
       }
-
       .btn-save {
         background: var(--primary);
         color: white;
@@ -630,7 +790,6 @@
       .btn-save:hover {
         background: var(--primary-dark);
       }
-
       .btn-cancel {
         background: var(--bg);
         color: var(--text-secondary);
@@ -645,31 +804,48 @@
       .btn-cancel:hover {
         background: var(--border);
       }
-
-      /* DELETE CONFIRM */
-      .delete-confirm {
-        text-align: center;
-        padding: 20px 0;
+      .btn-save-emergency {
+        background: var(--emergency-color);
+        color: white;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
       }
-
-      .delete-icon {
-        width: 64px;
-        height: 64px;
-        border-radius: 50%;
-        background: var(--danger-bg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 16px;
-        font-size: 28px;
+      .btn-save-emergency:hover {
+        opacity: 0.9;
       }
-
-      .delete-text {
-        font-size: 15px;
-        color: var(--text-secondary);
-        margin-bottom: 8px;
+      .btn-save-approve {
+        background: var(--success);
+        color: white;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
       }
-
+      .btn-save-approve:hover {
+        opacity: 0.9;
+      }
+      .btn-save-reject {
+        background: var(--danger);
+        color: white;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .btn-save-reject:hover {
+        opacity: 0.9;
+      }
       .btn-delete-confirm {
         background: var(--danger);
         color: white;
@@ -684,8 +860,23 @@
       .btn-delete-confirm:hover {
         opacity: 0.9;
       }
+      .delete-confirm {
+        text-align: center;
+        padding: 20px 0;
+      }
+      .delete-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--danger-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+        font-size: 28px;
+      }
 
-      /* MAP CONTAINER */
+      /* MAP */
       .map-wrapper {
         background: white;
         border-radius: var(--radius);
@@ -693,13 +884,12 @@
         box-shadow: 0 1px 4px var(--shadow);
         height: calc(100vh - 200px);
       }
-
       #admin-map {
         width: 100%;
         height: 100%;
       }
 
-      /* RESOLUTION NOTE DISPLAY */
+      /* RESOLUTION NOTE */
       .resolution-note {
         background: var(--success-bg);
         padding: 8px 12px;
@@ -710,25 +900,50 @@
         margin-top: 4px;
         border-left: 3px solid var(--success);
       }
-
-      /* TIME */
+      .reject-note {
+        background: var(--danger-bg);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        color: var(--danger);
+        font-weight: 500;
+        margin-top: 4px;
+        border-left: 3px solid var(--danger);
+      }
+      .forward-note {
+        background: var(--emergency-bg);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        color: var(--emergency-color);
+        font-weight: 500;
+        margin-top: 4px;
+        border-left: 3px solid var(--emergency-color);
+      }
       .time-cell {
         font-size: 12px;
         color: var(--text-tertiary);
       }
-
-      /* EMPTY */
       .empty-state {
         text-align: center;
         padding: 60px 20px;
         color: var(--text-tertiary);
       }
 
-      .empty-state svg {
-        width: 64px;
-        height: 64px;
-        margin-bottom: 16px;
-        opacity: 0.4;
+      /* PULSE ANIMATION FOR CRITICAL */
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(211, 47, 47, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(211, 47, 47, 0);
+        }
+      }
+      .pulse-critical {
+        animation: pulse 2s infinite;
       }
 
       /* RESPONSIVE */
@@ -737,7 +952,6 @@
           grid-template-columns: repeat(3, 1fr);
         }
       }
-
       @media (max-width: 768px) {
         .main {
           padding: 16px;
@@ -759,14 +973,28 @@
         .modal {
           width: 95vw;
         }
+        .login-card {
+          padding: 24px;
+        }
       }
     </style>
   </head>
   <body>
     <div id="app"></div>
-
     <script>
       // ==================== MOCK DATA ====================
+      const MUNICIPAL_UNITS = [
+        { id: "fen", label: "Fen İşleri Müdürlüğü" },
+        { id: "aski", label: "ASKİ - Su ve Kanalizasyon" },
+        { id: "park", label: "Park ve Bahçeler Müdürlüğü" },
+        { id: "cevre", label: "Çevre Koruma Müdürlüğü" },
+        { id: "ulasim", label: "Ulaşım Dairesi Başkanlığı" },
+        { id: "zabita", label: "Zabıta Müdürlüğü" },
+        { id: "itfaiye", label: "İtfaiye Dairesi Başkanlığı" },
+        { id: "veteriner", label: "Veteriner Müdürlüğü" },
+        { id: "elektrik", label: "Elektrik İşleri Birimi" },
+      ];
+
       const MOCK_REPORTS = [
         {
           id: "1",
@@ -782,7 +1010,13 @@
           timestamp: Date.now() - 3600000,
           status: "beklemede",
           criticality: "kritik",
+          confidence: 0.92,
+          reviewStatus: "approved",
           resolution: "",
+          rejectReason: "",
+          forwardedUnit: "",
+          forwardNote: "",
+          forwardStatus: "",
         },
         {
           id: "2",
@@ -798,7 +1032,13 @@
           timestamp: Date.now() - 7200000,
           status: "inceleniyor",
           criticality: "orta",
+          confidence: 0.85,
+          reviewStatus: "approved",
           resolution: "",
+          rejectReason: "",
+          forwardedUnit: "",
+          forwardNote: "",
+          forwardStatus: "",
         },
         {
           id: "3",
@@ -814,7 +1054,13 @@
           timestamp: Date.now() - 86400000,
           status: "beklemede",
           criticality: "yuksek",
+          confidence: 0.78,
+          reviewStatus: "approved",
           resolution: "",
+          rejectReason: "",
+          forwardedUnit: "",
+          forwardNote: "",
+          forwardStatus: "",
         },
         {
           id: "4",
@@ -830,7 +1076,13 @@
           timestamp: Date.now() - 172800000,
           status: "cozuldu",
           criticality: "dusuk",
+          confidence: 0.95,
+          reviewStatus: "approved",
           resolution: "Temizlik ekibi gönderildi ve konteyner değiştirildi.",
+          rejectReason: "",
+          forwardedUnit: "cevre",
+          forwardNote: "",
+          forwardStatus: "tamamlandi",
         },
         {
           id: "5",
@@ -845,7 +1097,13 @@
           timestamp: Date.now() - 259200000,
           status: "inceleniyor",
           criticality: "dusuk",
+          confidence: 0.88,
+          reviewStatus: "approved",
           resolution: "",
+          rejectReason: "",
+          forwardedUnit: "park",
+          forwardNote: "",
+          forwardStatus: "islemde",
         },
         {
           id: "6",
@@ -861,7 +1119,13 @@
           timestamp: Date.now() - 432000000,
           status: "beklemede",
           criticality: "yuksek",
+          confidence: 0.82,
+          reviewStatus: "approved",
           resolution: "",
+          rejectReason: "",
+          forwardedUnit: "",
+          forwardNote: "",
+          forwardStatus: "",
         },
         {
           id: "7",
@@ -877,13 +1141,109 @@
           timestamp: Date.now() - 518400000,
           status: "cozuldu",
           criticality: "kritik",
-          resolution:
-            "Kanalizasyon hattı temizlendi ve test edildi. Sorun giderildi.",
+          confidence: 0.91,
+          reviewStatus: "approved",
+          resolution: "Kanalizasyon hattı temizlendi ve test edildi.",
+          rejectReason: "",
+          forwardedUnit: "aski",
+          forwardNote: "Acil ekip gönderildi. Tıkanıklık giderildi.",
+          forwardStatus: "tamamlandi",
+        },
+        // Low confidence reports for review
+        {
+          id: "8",
+          image:
+            "https://www.manisadenge.com/images/haber/kirik-ve-dokuk-kaldirimlar-165833-20230609.jpg",
+          description:
+            "Bir yerde bir şey kırılmış gibi görünüyor ama emin değilim.",
+          category: "normal",
+          categoryLabel: "Normal / Diğer",
+          latitude: 39.938,
+          longitude: 32.855,
+          address: "Sıhhiye, Ankara",
+          timestamp: Date.now() - 1800000,
+          status: "beklemede",
+          criticality: "dusuk",
+          confidence: 0.45,
+          reviewStatus: "pending",
+          resolution: "",
+          rejectReason: "",
+          forwardedUnit: "",
+          forwardNote: "",
+          forwardStatus: "",
+        },
+        {
+          id: "9",
+          image:
+            "https://gundemartvincom.teimg.com/crop/1280x720/gundemartvin-com/uploads/2024/11/medya/kasim-2024/park-3.jpeg",
+          description: "Ağaç devrilmiş yola düşmüş tehlikeli",
+          category: "natural_disaster",
+          categoryLabel: "Doğal Afet",
+          latitude: 39.92,
+          longitude: 32.86,
+          address: "Dikmen, Ankara",
+          timestamp: Date.now() - 900000,
+          status: "beklemede",
+          criticality: "kritik",
+          confidence: 0.55,
+          reviewStatus: "pending",
+          resolution: "",
+          rejectReason: "",
+          forwardedUnit: "",
+          forwardNote: "",
+          forwardStatus: "",
+        },
+        {
+          id: "10",
+          image:
+            "https://cdnuploads.aa.com.tr/uploads/Contents/2024/11/16/thumbs_b_c_aa6bf9a04c32e21492e70d2350a49950.jpg?v=210156",
+          description: "Burada biraz kirlilik var sanırım",
+          category: "pollution",
+          categoryLabel: "Çevre Kirliliği",
+          latitude: 39.935,
+          longitude: 32.85,
+          address: "Aşağı Ayrancı, Ankara",
+          timestamp: Date.now() - 3600000,
+          status: "beklemede",
+          criticality: "dusuk",
+          confidence: 0.38,
+          reviewStatus: "pending",
+          resolution: "",
+          rejectReason: "",
+          forwardedUnit: "",
+          forwardNote: "",
+          forwardStatus: "",
+        },
+        {
+          id: "11",
+          image:
+            "https://images.caxton.co.za/wp-content/uploads/sites/44/2022/09/2129108973_650474f5db_b-780x470.jpg",
+          description: "selam",
+          category: "irrelevant",
+          categoryLabel: "İlgisiz",
+          latitude: 39.94,
+          longitude: 32.865,
+          address: "Kızılay, Ankara",
+          timestamp: Date.now() - 7200000,
+          status: "beklemede",
+          criticality: "dusuk",
+          confidence: 0.22,
+          reviewStatus: "pending",
+          resolution: "",
+          rejectReason: "",
+          forwardedUnit: "",
+          forwardNote: "",
+          forwardStatus: "",
         },
       ];
 
+      const CONFIDENCE_THRESHOLD = 0.7;
+
       // ==================== STATE ====================
       let state = {
+        loggedIn: false,
+        currentRole: "",
+        currentUser: "",
         reports: [...MOCK_REPORTS],
         activeTab: "dashboard",
         filterStatus: "all",
@@ -894,21 +1254,21 @@
         showDetailModal: false,
         showDeleteModal: false,
         deleteTargetId: null,
+        showReviewModal: false,
+        showForwardModal: false,
         mapInstance: null,
       };
 
       // ==================== HELPERS ====================
       function getTimeAgo(ts) {
-        const seconds = Math.floor((Date.now() - ts) / 1000);
-        if (seconds < 60) return "Az önce";
-        const minutes = Math.floor(seconds / 60);
-        if (minutes < 60) return `${minutes} dk önce`;
-        const hours = Math.floor(minutes / 60);
-        if (hours < 24) return `${hours} saat önce`;
-        const days = Math.floor(hours / 24);
-        return `${days} gün önce`;
+        const s = Math.floor((Date.now() - ts) / 1000);
+        if (s < 60) return "Az önce";
+        const m = Math.floor(s / 60);
+        if (m < 60) return `${m} dk önce`;
+        const h = Math.floor(m / 60);
+        if (h < 24) return `${h} saat önce`;
+        return `${Math.floor(h / 24)} gün önce`;
       }
-
       function getStatusLabel(s) {
         return (
           {
@@ -918,7 +1278,6 @@
           }[s] || s
         );
       }
-
       function getCriticalityLabel(c) {
         return (
           { kritik: "Kritik", yuksek: "Yüksek", orta: "Orta", dusuk: "Düşük" }[
@@ -926,9 +1285,48 @@
           ] || c
         );
       }
+      function getReviewStatusLabel(s) {
+        return (
+          {
+            pending: "İnceleme Bekliyor",
+            approved: "Onaylandı",
+            rejected: "Reddedildi",
+            corrected: "Düzeltildi",
+          }[s] || s
+        );
+      }
+      function getForwardStatusLabel(s) {
+        return (
+          {
+            iletildi: "İletildi",
+            goruldu: "Birim Tarafından Görüldü",
+            islemde: "Müdahale Başladı",
+            tamamlandi: "Tamamlandı",
+          }[s] || s
+        );
+      }
+      function getUnitLabel(id) {
+        const u = MUNICIPAL_UNITS.find((u) => u.id === id);
+        return u ? u.label : id;
+      }
 
       function getFilteredReports() {
         return state.reports.filter((r) => {
+          if (state.currentRole === "review") {
+            if (
+              r.confidence >= CONFIDENCE_THRESHOLD &&
+              r.reviewStatus !== "pending"
+            )
+              return false;
+            if (r.reviewStatus !== "pending" && r.reviewStatus !== "rejected")
+              return false;
+          }
+          if (state.currentRole === "emergency") {
+            if (r.reviewStatus === "pending" || r.reviewStatus === "rejected")
+              return false;
+            if (r.criticality !== "kritik" && r.criticality !== "yuksek")
+              return false;
+          }
           if (state.filterStatus !== "all" && r.status !== state.filterStatus)
             return false;
           if (
@@ -953,64 +1351,181 @@
         });
       }
 
+      function getPendingReviewCount() {
+        return state.reports.filter(
+          (r) =>
+            r.confidence < CONFIDENCE_THRESHOLD && r.reviewStatus === "pending",
+        ).length;
+      }
+      function getCriticalCount() {
+        return state.reports.filter(
+          (r) =>
+            (r.criticality === "kritik" || r.criticality === "yuksek") &&
+            r.reviewStatus !== "pending" &&
+            r.reviewStatus !== "rejected" &&
+            r.forwardStatus !== "tamamlandi",
+        ).length;
+      }
+
       // ==================== RENDER ====================
       function render() {
         const app = document.getElementById("app");
+        if (!state.loggedIn) {
+          app.innerHTML = renderLogin();
+          bindLoginEvents();
+          return;
+        }
+        const tabs = getTabsForRole();
         app.innerHTML = `
     ${renderTopbar()}
-    ${renderNavTabs()}
-    <div class="main">
-      ${state.activeTab === "dashboard" ? renderDashboard() : ""}
-      ${state.activeTab === "reports" ? renderReports() : ""}
-      ${state.activeTab === "map" ? renderMap() : ""}
-    </div>
+    ${renderNavTabs(tabs)}
+    <div class="main">${renderActiveTab()}</div>
     ${state.showDetailModal ? renderDetailModal() : ""}
     ${state.showDeleteModal ? renderDeleteModal() : ""}
+    ${state.showReviewModal ? renderReviewModal() : ""}
+    ${state.showForwardModal ? renderForwardModal() : ""}
   `;
         bindEvents();
         if (state.activeTab === "map") initMap();
       }
 
-      function renderTopbar() {
-        const pendingCount = state.reports.filter(
-          (r) => r.status === "beklemede",
-        ).length;
+      // ==================== LOGIN ====================
+      function renderLogin() {
         return `
-    <div class="topbar">
-      <div class="topbar-left">
-        <div class="topbar-logo">ABB</div>
-        <div class="topbar-divider"></div>
-        <div class="topbar-title">Altyapı Yönetim Paneli</div>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-text">ABB</div>
+        <div class="login-logo-sub">Altyapı Yönetim Paneli</div>
       </div>
-      <div class="topbar-right">
-        ${pendingCount > 0 ? `<span class="topbar-badge">${pendingCount} bekleyen</span>` : ""}
-        <span class="topbar-user">👤 Admin</span>
+      <div class="login-field">
+        <label class="login-label">Kullanıcı Adı</label>
+        <input class="login-input" id="login-user" type="text" placeholder="admin" value="admin">
       </div>
-    </div>
-  `;
-      }
-
-      function renderNavTabs() {
-        const tabs = [
-          { id: "dashboard", label: "📊 Dashboard", icon: "" },
-          { id: "reports", label: "📋 Raporlar", icon: "" },
-          { id: "map", label: "🗺️ Harita", icon: "" },
-        ];
-        return `
-    <div class="nav-tabs">
-      ${tabs
-        .map(
-          (t) => `
-        <div class="nav-tab ${state.activeTab === t.id ? "active" : ""}" data-tab="${t.id}">
-          ${t.label}
+      <div class="login-field">
+        <label class="login-label">Şifre</label>
+        <input class="login-input" id="login-pass" type="password" placeholder="••••••••" value="1234">
+      </div>
+      <div class="login-field">
+        <label class="login-label">Rol Seçimi</label>
+        <div class="login-role-grid" id="role-grid">
+          <div class="login-role-option selected" data-role="super_admin">
+            <div class="login-role-icon" style="background:var(--primary-light);">👑</div>
+            <div><div class="login-role-name">Super Admin</div><div class="login-role-desc">Tüm sistemi yönet, departmanları kontrol et</div></div>
+          </div>
+          <div class="login-role-option" data-role="review">
+            <div class="login-role-icon" style="background:var(--review-bg);">🔍</div>
+            <div><div class="login-role-name">İnceleme Birimi</div><div class="login-role-desc">Düşük güvenli raporları incele ve filtrele</div></div>
+          </div>
+          <div class="login-role-option" data-role="emergency">
+            <div class="login-role-icon" style="background:var(--emergency-bg);">🚨</div>
+            <div><div class="login-role-name">Acil Müdahale Birimi</div><div class="login-role-desc">Kritik raporlara anında aksiyon al</div></div>
+          </div>
         </div>
-      `,
-        )
-        .join("")}
+      </div>
+      <button class="login-btn" id="login-btn">Giriş Yap</button>
     </div>
-  `;
+  </div>`;
       }
 
+      function bindLoginEvents() {
+        let selectedRole = "super_admin";
+        document.querySelectorAll(".login-role-option").forEach((opt) => {
+          opt.addEventListener("click", () => {
+            document
+              .querySelectorAll(".login-role-option")
+              .forEach((o) => o.classList.remove("selected"));
+            opt.classList.add("selected");
+            selectedRole = opt.dataset.role;
+          });
+        });
+        document.getElementById("login-btn").addEventListener("click", () => {
+          state.loggedIn = true;
+          state.currentRole = selectedRole;
+          state.currentUser =
+            document.getElementById("login-user").value || "Admin";
+          state.activeTab = "dashboard";
+          render();
+        });
+      }
+
+      // ==================== TOPBAR ====================
+      function renderTopbar() {
+        const roleLabels = {
+          super_admin: "Super Admin",
+          review: "İnceleme Birimi",
+          emergency: "Acil Müdahale Birimi",
+        };
+        const roleColors = {
+          super_admin: "var(--primary)",
+          review: "var(--review-color)",
+          emergency: "var(--emergency-color)",
+        };
+        const roleBgs = {
+          super_admin: "var(--primary-light)",
+          review: "var(--review-bg)",
+          emergency: "var(--emergency-bg)",
+        };
+        const pendingReview = getPendingReviewCount();
+        const criticalActive = getCriticalCount();
+        return `
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">ABB</div>
+      <div class="topbar-divider"></div>
+      <div class="topbar-title">Altyapı Yönetim Paneli</div>
+    </div>
+    <div class="topbar-right">
+      ${state.currentRole === "review" && pendingReview > 0 ? `<span class="topbar-badge" style="background:var(--review-color);">${pendingReview} inceleme bekliyor</span>` : ""}
+      ${state.currentRole === "emergency" && criticalActive > 0 ? `<span class="topbar-badge pulse-critical">${criticalActive} kritik rapor</span>` : ""}
+      ${state.currentRole === "super_admin" ? `<span class="topbar-badge" style="background:var(--warning);">${pendingReview} inceleme</span><span class="topbar-badge">${criticalActive} kritik</span>` : ""}
+      <span class="topbar-role-badge" style="background:${roleBgs[state.currentRole]};color:${roleColors[state.currentRole]};">${roleLabels[state.currentRole]}</span>
+      <span class="topbar-user">👤 ${state.currentUser}</span>
+      <button class="topbar-logout" id="logout-btn">Çıkış</button>
+    </div>
+  </div>`;
+      }
+
+      // ==================== NAV TABS ====================
+      function getTabsForRole() {
+        if (state.currentRole === "super_admin")
+          return [
+            { id: "dashboard", label: "📊 Dashboard" },
+            { id: "reports", label: "📋 Tüm Raporlar" },
+            { id: "review_queue", label: "🔍 İnceleme Kuyruğu" },
+            { id: "emergency_queue", label: "🚨 Acil Raporlar" },
+            { id: "map", label: "🗺️ Harita" },
+          ];
+        if (state.currentRole === "review")
+          return [
+            { id: "dashboard", label: "📊 Özet" },
+            { id: "review_queue", label: "🔍 İnceleme Kuyruğu" },
+          ];
+        if (state.currentRole === "emergency")
+          return [
+            { id: "dashboard", label: "📊 Özet" },
+            { id: "emergency_queue", label: "🚨 Acil Raporlar" },
+            { id: "map", label: "🗺️ Harita" },
+          ];
+        return [];
+      }
+
+      function renderNavTabs(tabs) {
+        return `<div class="nav-tabs">${tabs.map((t) => `<div class="nav-tab ${state.activeTab === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}</div>`).join("")}</div>`;
+      }
+
+      // ==================== ACTIVE TAB ====================
+      function renderActiveTab() {
+        if (state.activeTab === "dashboard") return renderDashboard();
+        if (state.activeTab === "reports") return renderAllReports();
+        if (state.activeTab === "review_queue") return renderReviewQueue();
+        if (state.activeTab === "emergency_queue")
+          return renderEmergencyQueue();
+        if (state.activeTab === "map") return renderMap();
+        return "";
+      }
+
+      // ==================== DASHBOARD ====================
       function renderDashboard() {
         const total = state.reports.length;
         const pending = state.reports.filter(
@@ -1022,292 +1537,227 @@
         const resolved = state.reports.filter(
           (r) => r.status === "cozuldu",
         ).length;
-        const criticalCount = state.reports.filter(
-          (r) => r.criticality === "kritik",
-        ).length;
+        const pendingReview = getPendingReviewCount();
+        const criticalActive = getCriticalCount();
 
-        const recentReports = [...state.reports]
-          .sort((a, b) => b.timestamp - a.timestamp)
-          .slice(0, 5);
+        if (state.currentRole === "review") {
+          const reviewed = state.reports.filter(
+            (r) =>
+              r.reviewStatus === "approved" || r.reviewStatus === "corrected",
+          ).length;
+          const rejected = state.reports.filter(
+            (r) => r.reviewStatus === "rejected",
+          ).length;
+          return `
+    <div class="stats-grid stats-grid-3">
+      <div class="stat-card review-dept"><div class="stat-label">İnceleme Bekleyen</div><div class="stat-number">${pendingReview}</div></div>
+      <div class="stat-card resolved"><div class="stat-label">Onaylanan</div><div class="stat-number">${reviewed}</div></div>
+      <div class="stat-card critical"><div class="stat-label">Reddedilen</div><div class="stat-number">${rejected}</div></div>
+    </div>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--text-secondary);">SON İNCELEME BEKLEYENler</h3>
+    ${renderReviewTable(state.reports.filter((r) => r.confidence < CONFIDENCE_THRESHOLD && r.reviewStatus === "pending").slice(0, 5))}`;
+        }
 
-        // Category breakdown
-        const categories = {};
-        state.reports.forEach((r) => {
-          categories[r.categoryLabel] = (categories[r.categoryLabel] || 0) + 1;
+        if (state.currentRole === "emergency") {
+          const forwarded = state.reports.filter(
+            (r) => r.forwardStatus && r.forwardStatus !== "",
+          ).length;
+          const completed = state.reports.filter(
+            (r) => r.forwardStatus === "tamamlandi",
+          ).length;
+          return `
+    <div class="stats-grid stats-grid-4">
+      <div class="stat-card emergency-dept"><div class="stat-label">Aktif Kritik Rapor</div><div class="stat-number">${criticalActive}</div></div>
+      <div class="stat-card reviewing"><div class="stat-label">Birime İletilen</div><div class="stat-number">${forwarded}</div></div>
+      <div class="stat-card resolved"><div class="stat-label">Tamamlanan</div><div class="stat-number">${completed}</div></div>
+      <div class="stat-card critical"><div class="stat-label">Kritik Toplam</div><div class="stat-number">${state.reports.filter((r) => r.criticality === "kritik").length}</div></div>
+    </div>
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--emergency-color);">⚡ ACİL MÜDAHALE GEREKTİREN RAPORLAR</h3>
+    ${renderEmergencyTable(state.reports.filter((r) => (r.criticality === "kritik" || r.criticality === "yuksek") && r.reviewStatus !== "pending" && r.reviewStatus !== "rejected" && r.forwardStatus !== "tamamlandi").slice(0, 5))}`;
+        }
+
+        // Super Admin
+        return `
+  <div class="stats-grid">
+    <div class="stat-card total"><div class="stat-label">Toplam</div><div class="stat-number">${total}</div></div>
+    <div class="stat-card pending"><div class="stat-label">Beklemede</div><div class="stat-number">${pending}</div></div>
+    <div class="stat-card reviewing"><div class="stat-label">İnceleniyor</div><div class="stat-number">${reviewing}</div></div>
+    <div class="stat-card resolved"><div class="stat-label">Çözüldü</div><div class="stat-number">${resolved}</div></div>
+    <div class="stat-card critical"><div class="stat-label">Kritik</div><div class="stat-number">${state.reports.filter((r) => r.criticality === "kritik").length}</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+    <div style="background:var(--review-bg);border-radius:var(--radius);padding:20px;border-left:4px solid var(--review-color);">
+      <div style="font-size:13px;font-weight:700;color:var(--review-color);margin-bottom:8px;">🔍 İNCELEME BİRİMİ</div>
+      <div style="font-size:28px;font-weight:800;color:var(--review-color);">${pendingReview}</div>
+      <div style="font-size:12px;color:var(--text-tertiary);margin-top:4px;">inceleme bekleyen rapor</div>
+    </div>
+    <div style="background:var(--emergency-bg);border-radius:var(--radius);padding:20px;border-left:4px solid var(--emergency-color);">
+      <div style="font-size:13px;font-weight:700;color:var(--emergency-color);margin-bottom:8px;">🚨 ACİL MÜDAHALE BİRİMİ</div>
+      <div style="font-size:28px;font-weight:800;color:var(--emergency-color);">${criticalActive}</div>
+      <div style="font-size:12px;color:var(--text-tertiary);margin-top:4px;">kritik rapor bekliyor</div>
+    </div>
+  </div>
+  <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--text-secondary);">SON BİLDİRİMLER</h3>
+  ${renderAllReportsTable(state.reports.slice(0, 5))}`;
+      }
+
+      // ==================== ALL REPORTS (SUPER ADMIN) ====================
+      function renderAllReports() {
+        const catOptions = `<option value="all">Tüm Kategoriler</option><option value="road_damage">Yol Hasarı</option><option value="sidewalk_damage">Kaldırım Hasarı</option><option value="waste">Çöp / Atık</option><option value="pollution">Çevre Kirliliği</option><option value="green_space">Yeşil Alan</option><option value="lighting">Aydınlatma</option><option value="traffic_sign">Trafik İşareti</option><option value="sewage_water">Kanalizasyon / Su</option><option value="infrastructure">Altyapı</option><option value="vandalism">Vandalizm</option><option value="stray_animal">Başıboş Hayvan</option><option value="natural_disaster">Doğal Afet</option><option value="normal">Normal / Diğer</option><option value="irrelevant">İlgisiz</option>`;
+        const filtered = state.reports.filter((r) => {
+          if (state.filterStatus !== "all" && r.status !== state.filterStatus)
+            return false;
+          if (
+            state.filterCategory !== "all" &&
+            r.category !== state.filterCategory
+          )
+            return false;
+          if (
+            state.filterCriticality !== "all" &&
+            r.criticality !== state.filterCriticality
+          )
+            return false;
+          if (state.searchQuery) {
+            const q = state.searchQuery.toLowerCase();
+            return (
+              r.description.toLowerCase().includes(q) ||
+              r.address.toLowerCase().includes(q)
+            );
+          }
+          return true;
         });
-
         return `
-    <div class="stats-grid">
-      <div class="stat-card total">
-        <div class="stat-label">Toplam Bildirim</div>
-        <div class="stat-number">${total}</div>
-      </div>
-      <div class="stat-card pending">
-        <div class="stat-label">Beklemede</div>
-        <div class="stat-number">${pending}</div>
-      </div>
-      <div class="stat-card reviewing">
-        <div class="stat-label">İnceleniyor</div>
-        <div class="stat-number">${reviewing}</div>
-      </div>
-      <div class="stat-card resolved">
-        <div class="stat-label">Çözüldü</div>
-        <div class="stat-number">${resolved}</div>
-      </div>
-      <div class="stat-card critical">
-        <div class="stat-label">Kritik</div>
-        <div class="stat-number">${criticalCount}</div>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
-      <div>
-        <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--text-secondary);">SON BİLDİRİMLER</h3>
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Fotoğraf</th>
-                <th>Açıklama</th>
-                <th>Kategori</th>
-                <th>Durum</th>
-                <th>Aciliyet</th>
-                <th>Zaman</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${recentReports
-                .map(
-                  (r) => `
-                <tr style="cursor:pointer;" data-view="${r.id}">
-                  <td><img src="${r.image}" class="report-image" onerror="this.style.display='none'"></td>
-                  <td>
-                    <div class="report-desc">${r.description}</div>
-                    <div class="report-address">📍 ${r.address}</div>
-                  </td>
-                  <td><span style="font-weight:600;color:var(--primary);font-size:12px;">${r.categoryLabel}</span></td>
-                  <td><span class="badge badge-${r.status}">${getStatusLabel(r.status)}</span></td>
-                  <td><span class="badge badge-${r.criticality}"><span class="badge-dot" style="background:var(--${r.criticality === "kritik" ? "critical" : r.criticality === "yuksek" ? "high" : r.criticality === "orta" ? "medium" : "low"})"></span> ${getCriticalityLabel(r.criticality)}</span></td>
-                  <td class="time-cell">${getTimeAgo(r.timestamp)}</td>
-                </tr>
-              `,
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div>
-        <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--text-secondary);">KATEGORİ DAĞILIMI</h3>
-        <div style="background:white;border-radius:var(--radius);padding:20px;box-shadow:0 1px 4px var(--shadow);">
-          ${Object.entries(categories)
-            .map(([cat, count]) => {
-              const pct = Math.round((count / total) * 100);
-              return `
-              <div style="margin-bottom:14px;">
-                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-                  <span style="font-size:13px;font-weight:600;">${cat}</span>
-                  <span style="font-size:13px;color:var(--text-tertiary);">${count} (${pct}%)</span>
-                </div>
-                <div style="background:var(--bg);height:8px;border-radius:4px;overflow:hidden;">
-                  <div style="background:var(--primary);height:100%;width:${pct}%;border-radius:4px;transition:width 0.3s;"></div>
-                </div>
-              </div>
-            `;
-            })
-            .join("")}
-        </div>
-      </div>
-    </div>
-  `;
+  <div class="filters-bar">
+    <span class="filter-label">Filtrele:</span>
+    <select class="filter-select" id="filter-status"><option value="all">Tüm Durumlar</option><option value="beklemede">Beklemede</option><option value="inceleniyor">İnceleniyor</option><option value="cozuldu">Çözüldü</option></select>
+    <select class="filter-select" id="filter-category">${catOptions}</select>
+    <select class="filter-select" id="filter-criticality"><option value="all">Tüm Aciliyetler</option><option value="kritik">Kritik</option><option value="yuksek">Yüksek</option><option value="orta">Orta</option><option value="dusuk">Düşük</option></select>
+    <input type="text" class="filter-search" id="filter-search" placeholder="🔍 Ara..." value="${state.searchQuery}">
+  </div>
+  ${renderAllReportsTable(filtered)}`;
       }
 
-      function renderReports() {
-        const filtered = getFilteredReports();
+      function renderAllReportsTable(reports) {
+        if (!reports.length)
+          return `<div class="empty-state"><div style="font-size:48px;margin-bottom:12px;">📭</div><div style="font-size:16px;font-weight:600;">Sonuç Bulunamadı</div></div>`;
+        return `<div class="table-container"><table><thead><tr><th>Fotoğraf</th><th>Açıklama / Konum</th><th>Kategori</th><th>Durum</th><th>Aciliyet</th><th>Güven</th><th>Zaman</th>${state.currentRole === "super_admin" ? "<th>İşlem</th>" : ""}</tr></thead><tbody>
+  ${reports
+    .map(
+      (r) => `<tr>
+    <td><img src="${r.image}" class="report-image" onerror="this.style.display='none'"></td>
+    <td><div class="report-desc">${r.description}</div><div class="report-address">📍 ${r.address}</div>${r.resolution ? `<div class="resolution-note">✅ ${r.resolution}</div>` : ""}${r.forwardNote ? `<div class="forward-note">🚨 ${r.forwardNote} → ${getUnitLabel(r.forwardedUnit)}</div>` : ""}</td>
+    <td><span style="font-weight:600;color:var(--primary);font-size:12px;">${r.categoryLabel}</span></td>
+    <td><span class="badge badge-${r.status}">${getStatusLabel(r.status)}</span></td>
+    <td><span class="badge badge-${r.criticality}">${getCriticalityLabel(r.criticality)}</span></td>
+    <td>${renderConfidence(r.confidence)}</td>
+    <td class="time-cell">${getTimeAgo(r.timestamp)}</td>
+    ${state.currentRole === "super_admin" ? `<td><div class="actions-cell"><button class="btn btn-status" data-view="${r.id}">✏️</button><button class="btn btn-delete" data-delete="${r.id}">🗑️</button></div></td>` : ""}
+  </tr>`,
+    )
+    .join("")}</tbody></table></div>`;
+      }
+
+      function renderConfidence(c) {
+        const pct = Math.round(c * 100);
+        const color =
+          c >= CONFIDENCE_THRESHOLD
+            ? "var(--success)"
+            : c >= 0.5
+              ? "var(--warning)"
+              : "var(--danger)";
+        return `<div class="confidence-bar"><div class="confidence-fill" style="width:${pct}%;background:${color};"></div></div><span style="font-size:12px;font-weight:600;color:${color};">%${pct}</span>`;
+      }
+
+      // ==================== REVIEW QUEUE ====================
+      function renderReviewQueue() {
+        const pending = state.reports.filter(
+          (r) =>
+            r.confidence < CONFIDENCE_THRESHOLD && r.reviewStatus === "pending",
+        );
         return `
-    <div class="filters-bar">
-      <span class="filter-label">Filtrele:</span>
-      <select class="filter-select" id="filter-status">
-        <option value="all" ${state.filterStatus === "all" ? "selected" : ""}>Tüm Durumlar</option>
-        <option value="beklemede" ${state.filterStatus === "beklemede" ? "selected" : ""}>Beklemede</option>
-        <option value="inceleniyor" ${state.filterStatus === "inceleniyor" ? "selected" : ""}>İnceleniyor</option>
-        <option value="cozuldu" ${state.filterStatus === "cozuldu" ? "selected" : ""}>Çözüldü</option>
-      </select>
-      <select class="filter-select" id="filter-category">
-        <option value="all" ${state.filterCategory === "all" ? "selected" : ""}>Tüm Kategoriler</option>
-        <option value="road_damage" ${state.filterCategory === "road_damage" ? "selected" : ""}>Yol Hasarı</option>
-        <option value="sidewalk_damage" ${state.filterCategory === "sidewalk_damage" ? "selected" : ""}>Kaldırım Hasarı</option>
-        <option value="waste" ${state.filterCategory === "waste" ? "selected" : ""}>Çöp / Atık</option>
-        <option value="pollution" ${state.filterCategory === "pollution" ? "selected" : ""}>Çevre Kirliliği</option>
-        <option value="green_space" ${state.filterCategory === "green_space" ? "selected" : ""}>Yeşil Alan</option>
-        <option value="lighting" ${state.filterCategory === "lighting" ? "selected" : ""}>Aydınlatma</option>
-        <option value="traffic_sign" ${state.filterCategory === "traffic_sign" ? "selected" : ""}>Trafik İşareti</option>
-        <option value="sewage_water" ${state.filterCategory === "sewage_water" ? "selected" : ""}>Kanalizasyon / Su</option>
-        <option value="infrastructure" ${state.filterCategory === "infrastructure" ? "selected" : ""}>Altyapı</option>
-        <option value="vandalism" ${state.filterCategory === "vandalism" ? "selected" : ""}>Vandalizm</option>
-        <option value="stray_animal" ${state.filterCategory === "stray_animal" ? "selected" : ""}>Başıboş Hayvan</option>
-        <option value="natural_disaster" ${state.filterCategory === "natural_disaster" ? "selected" : ""}>Doğal Afet</option>
-        <option value="normal" ${state.filterCategory === "normal" ? "selected" : ""}>Normal / Diğer</option>
-        <option value="irrelevant" ${state.filterCategory === "irrelevant" ? "selected" : ""}>İlgisiz</option>
-      </select>
-      <select class="filter-select" id="filter-criticality">
-        <option value="all" ${state.filterCriticality === "all" ? "selected" : ""}>Tüm Aciliyetler</option>
-        <option value="kritik" ${state.filterCriticality === "kritik" ? "selected" : ""}>Kritik</option>
-        <option value="yuksek" ${state.filterCriticality === "yuksek" ? "selected" : ""}>Yüksek</option>
-        <option value="orta" ${state.filterCriticality === "orta" ? "selected" : ""}>Orta</option>
-        <option value="dusuk" ${state.filterCriticality === "dusuk" ? "selected" : ""}>Düşük</option>
-      </select>
-      <input type="text" class="filter-search" id="filter-search" placeholder="🔍 Ara... (açıklama, adres, kategori)" value="${state.searchQuery}">
-    </div>
-
-    <div class="table-container">
-      ${
-        filtered.length === 0
-          ? `
-        <div class="empty-state">
-          <div style="font-size:48px;margin-bottom:12px;">📭</div>
-          <div style="font-size:16px;font-weight:600;">Sonuç Bulunamadı</div>
-          <div style="font-size:13px;margin-top:4px;">Filtre kriterlerinize uygun bildirim yok</div>
-        </div>
-      `
-          : `
-        <table>
-          <thead>
-            <tr>
-              <th>Fotoğraf</th>
-              <th>Açıklama / Konum</th>
-              <th>Kategori</th>
-              <th>Durum</th>
-              <th>Aciliyet</th>
-              <th>Zaman</th>
-              <th>İşlemler</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filtered
-              .map(
-                (r) => `
-              <tr>
-                <td><img src="${r.image}" class="report-image" onerror="this.style.display='none'"></td>
-                <td>
-                  <div class="report-desc">${r.description}</div>
-                  <div class="report-address">📍 ${r.address}</div>
-                  ${r.resolution ? `<div class="resolution-note">✅ ${r.resolution}</div>` : ""}
-                </td>
-                <td><span style="font-weight:600;color:var(--primary);font-size:12px;">${r.categoryLabel}</span></td>
-                <td><span class="badge badge-${r.status}">${getStatusLabel(r.status)}</span></td>
-                <td><span class="badge badge-${r.criticality}"><span class="badge-dot" style="background:var(--${r.criticality === "kritik" ? "critical" : r.criticality === "yuksek" ? "high" : r.criticality === "orta" ? "medium" : "low"})"></span> ${getCriticalityLabel(r.criticality)}</span></td>
-                <td class="time-cell">${getTimeAgo(r.timestamp)}</td>
-                <td>
-                  <div class="actions-cell">
-                    <button class="btn btn-status" data-view="${r.id}" title="Detay / Düzenle">✏️</button>
-                    <button class="btn btn-delete" data-delete="${r.id}" title="Sil">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-            `,
-              )
-              .join("")}
-          </tbody>
-        </table>
-      `
-      }
-    </div>
-  `;
+  <div style="margin-bottom:16px;padding:16px 20px;background:var(--review-bg);border-radius:var(--radius);border-left:4px solid var(--review-color);">
+    <span style="font-weight:700;color:var(--review-color);">🔍 İnceleme Kuyruğu</span>
+    <span style="color:var(--text-secondary);font-size:13px;margin-left:8px;">AI güven skoru %${Math.round(CONFIDENCE_THRESHOLD * 100)}'in altında kalan raporlar</span>
+  </div>
+  ${renderReviewTable(pending)}`;
       }
 
+      function renderReviewTable(reports) {
+        if (!reports.length)
+          return `<div class="empty-state"><div style="font-size:48px;margin-bottom:12px;">✅</div><div style="font-size:16px;font-weight:600;">İnceleme Bekleyen Rapor Yok</div><div style="font-size:13px;margin-top:4px;">Tüm raporlar incelendi</div></div>`;
+        return `<div class="table-container"><table><thead><tr><th>Fotoğraf</th><th>Açıklama / Konum</th><th>AI Kategorisi</th><th>AI Aciliyeti</th><th>Güven Skoru</th><th>Zaman</th><th>İşlem</th></tr></thead><tbody>
+  ${reports
+    .map(
+      (r) => `<tr>
+    <td><img src="${r.image}" class="report-image" onerror="this.style.display='none'"></td>
+    <td><div class="report-desc">${r.description}</div><div class="report-address">📍 ${r.address}</div></td>
+    <td><span style="font-weight:600;color:var(--primary);font-size:12px;">${r.categoryLabel}</span></td>
+    <td><span class="badge badge-${r.criticality}">${getCriticalityLabel(r.criticality)}</span></td>
+    <td>${renderConfidence(r.confidence)}</td>
+    <td class="time-cell">${getTimeAgo(r.timestamp)}</td>
+    <td><div class="actions-cell">
+      <button class="btn btn-approve" data-review-approve="${r.id}" title="Onayla">✅ Onayla</button>
+      <button class="btn btn-correct" data-review-correct="${r.id}" title="Düzelt">✏️ Düzelt</button>
+      <button class="btn btn-reject" data-review-reject="${r.id}" title="Reddet">❌ Reddet</button>
+    </div></td>
+  </tr>`,
+    )
+    .join("")}</tbody></table></div>`;
+      }
+
+      // ==================== EMERGENCY QUEUE ====================
+      function renderEmergencyQueue() {
+        const critical = state.reports
+          .filter(
+            (r) =>
+              (r.criticality === "kritik" || r.criticality === "yuksek") &&
+              r.reviewStatus !== "pending" &&
+              r.reviewStatus !== "rejected",
+          )
+          .sort((a, b) => {
+            const order = { kritik: 0, yuksek: 1 };
+            return (order[a.criticality] || 2) - (order[b.criticality] || 2);
+          });
+        return `
+  <div style="margin-bottom:16px;padding:16px 20px;background:var(--emergency-bg);border-radius:var(--radius);border-left:4px solid var(--emergency-color);">
+    <span style="font-weight:700;color:var(--emergency-color);">🚨 Acil Müdahale Kuyruğu</span>
+    <span style="color:var(--text-secondary);font-size:13px;margin-left:8px;">Kritik ve yüksek öncelikli raporlar — kuyruk bypass ile birime iletin</span>
+  </div>
+  ${renderEmergencyTable(critical)}`;
+      }
+
+      function renderEmergencyTable(reports) {
+        if (!reports.length)
+          return `<div class="empty-state"><div style="font-size:48px;margin-bottom:12px;">🎉</div><div style="font-size:16px;font-weight:600;">Acil Rapor Yok</div><div style="font-size:13px;margin-top:4px;">Şu an kritik seviyede rapor bulunmuyor</div></div>`;
+        return `<div class="table-container"><table><thead><tr><th>Fotoğraf</th><th>Açıklama / Konum</th><th>Kategori</th><th>Aciliyet</th><th>Durum</th><th>İletim Durumu</th><th>Zaman</th><th>Aksiyon</th></tr></thead><tbody>
+  ${reports
+    .map(
+      (
+        r,
+      ) => `<tr class="${r.criticality === "kritik" && !r.forwardStatus ? "pulse-critical" : ""}">
+    <td><img src="${r.image}" class="report-image" onerror="this.style.display='none'"></td>
+    <td><div class="report-desc">${r.description}</div><div class="report-address">📍 ${r.address}</div>${r.forwardNote ? `<div class="forward-note">🚨 ${r.forwardNote} → ${getUnitLabel(r.forwardedUnit)}</div>` : ""}</td>
+    <td><span style="font-weight:600;color:var(--primary);font-size:12px;">${r.categoryLabel}</span></td>
+    <td><span class="badge badge-${r.criticality}">${getCriticalityLabel(r.criticality)}</span></td>
+    <td><span class="badge badge-${r.status}">${getStatusLabel(r.status)}</span></td>
+    <td>${r.forwardStatus ? `<span class="badge badge-iletildi">${getForwardStatusLabel(r.forwardStatus)}</span>` : '<span style="color:var(--text-tertiary);font-size:12px;">—</span>'}</td>
+    <td class="time-cell">${getTimeAgo(r.timestamp)}</td>
+    <td>${!r.forwardStatus || r.forwardStatus === "iletildi" ? `<button class="btn btn-forward" data-forward="${r.id}">⚡ Acil İlet</button>` : `<button class="btn btn-status" data-view="${r.id}">Detay</button>`}</td>
+  </tr>`,
+    )
+    .join("")}</tbody></table></div>`;
+      }
+
+      // ==================== MAP ====================
       function renderMap() {
         return `<div class="map-wrapper"><div id="admin-map"></div></div>`;
       }
 
-      function renderDetailModal() {
-        const r = state.selectedReport;
-        if (!r) return "";
-        return `
-    <div class="modal-overlay" id="modal-overlay">
-      <div class="modal">
-        <div class="modal-header">
-          <div class="modal-title">Bildirim Detayı #${r.id}</div>
-          <button class="modal-close" id="modal-close">✕</button>
-        </div>
-        <div class="modal-body">
-          <img src="${r.image}" class="modal-image" onerror="this.style.display='none'">
-          
-          <div class="modal-info-grid">
-            <div class="modal-info-item">
-              <div class="modal-info-label">Kategori</div>
-              <div class="modal-info-value">${r.categoryLabel}</div>
-            </div>
-            <div class="modal-info-item">
-              <div class="modal-info-label">Konum</div>
-              <div class="modal-info-value">${r.address}</div>
-            </div>
-            <div class="modal-info-item">
-              <div class="modal-info-label">Aciliyet</div>
-              <div class="modal-info-value"><span class="badge badge-${r.criticality}">${getCriticalityLabel(r.criticality)}</span></div>
-            </div>
-            <div class="modal-info-item">
-              <div class="modal-info-label">Tarih</div>
-              <div class="modal-info-value">${getTimeAgo(r.timestamp)}</div>
-            </div>
-          </div>
-
-          <div class="modal-section-title">Açıklama</div>
-          <div class="modal-desc">${r.description}</div>
-
-          <div class="modal-section-title">Durum Güncelle</div>
-          <select class="modal-status-select" id="modal-status">
-            <option value="beklemede" ${r.status === "beklemede" ? "selected" : ""}>⏳ Beklemede</option>
-            <option value="inceleniyor" ${r.status === "inceleniyor" ? "selected" : ""}>🔍 İnceleniyor</option>
-            <option value="cozuldu" ${r.status === "cozuldu" ? "selected" : ""}>✅ Çözüldü</option>
-          </select>
-
-          <div class="modal-section-title">Sonuçlandırma Notu</div>
-          <textarea class="modal-textarea" id="modal-resolution" placeholder="Yapılan işlemi açıklayın...">${r.resolution || ""}</textarea>
-        </div>
-        <div class="modal-footer">
-          <button class="btn-cancel" id="modal-cancel-btn">İptal</button>
-          <button class="btn-save" id="modal-save-btn">Kaydet</button>
-        </div>
-      </div>
-    </div>
-  `;
-      }
-
-      function renderDeleteModal() {
-        const r = state.reports.find((r) => r.id === state.deleteTargetId);
-        if (!r) return "";
-        return `
-    <div class="modal-overlay" id="delete-overlay">
-      <div class="modal" style="width:400px;">
-        <div class="modal-header">
-          <div class="modal-title">Bildirimi Sil</div>
-          <button class="modal-close" id="delete-close">✕</button>
-        </div>
-        <div class="modal-body">
-          <div class="delete-confirm">
-            <div class="delete-icon">🗑️</div>
-            <div style="font-size:16px;font-weight:700;margin-bottom:8px;">Emin misiniz?</div>
-            <div class="delete-text">"${r.description.substring(0, 60)}..." bildirimi kalıcı olarak silinecek.</div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button class="btn-cancel" id="delete-cancel-btn">İptal</button>
-          <button class="btn-delete-confirm" id="delete-confirm-btn">Sil</button>
-        </div>
-      </div>
-    </div>
-  `;
-      }
-
-      // ==================== MAP ====================
       function initMap() {
         setTimeout(() => {
-          const mapEl = document.getElementById("admin-map");
-          if (!mapEl) return;
-
-          const catColors = {
+          const el = document.getElementById("admin-map");
+          if (!el) return;
+          const colors = {
             road_damage: "#E8651A",
             sidewalk_damage: "#D84315",
             waste: "#5D4037",
@@ -1323,182 +1773,395 @@
             normal: "#8E95A8",
             irrelevant: "#BDBDBD",
           };
-
-          const critColors = {
-            kritik: "#D32F2F",
-            yuksek: "#E8651A",
-            orta: "#E8A317",
-            dusuk: "#0D9E4F",
-          };
-
           const map = L.map("admin-map").setView([39.9334, 32.8597], 12);
           L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution: "© OpenStreetMap",
           }).addTo(map);
-
-          state.reports.forEach((r) => {
-            const color = catColors[r.category] || "#8E95A8";
-            const critColor = critColors[r.criticality] || "#8E95A8";
-            const icon = L.divIcon({
-              html: `<div style="width:18px;height:18px;border-radius:50%;background:${color};border:3px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);"></div>`,
-              iconSize: [18, 18],
-              className: "",
+          state.reports
+            .filter((r) => r.reviewStatus !== "rejected")
+            .forEach((r) => {
+              const c = colors[r.category] || "#8E95A8";
+              const icon = L.divIcon({
+                html: `<div style="width:18px;height:18px;border-radius:50%;background:${c};border:3px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);"></div>`,
+                iconSize: [18, 18],
+                className: "",
+              });
+              L.marker([r.latitude, r.longitude], { icon })
+                .addTo(map)
+                .bindPopup(
+                  `<div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:200px;"><b style="color:#005BAA;">${r.categoryLabel}</b><br>${r.description.substring(0, 80)}...<br><small>📍 ${r.address}</small></div>`,
+                );
             });
-
-            L.marker([r.latitude, r.longitude], { icon }).addTo(map).bindPopup(`
-          <div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:200px;">
-            <img src="${r.image}" style="width:100%;height:80px;object-fit:cover;border-radius:6px;margin-bottom:8px;" onerror="this.style.display='none'">
-            <div style="font-weight:700;color:#005BAA;font-size:12px;text-transform:uppercase;margin-bottom:4px;">${r.categoryLabel}</div>
-            <div style="font-size:13px;margin-bottom:6px;">${r.description.substring(0, 80)}...</div>
-            <div style="font-size:11px;color:#8E95A8;">📍 ${r.address}</div>
-            <div style="margin-top:6px;display:flex;gap:4px;">
-              <span style="background:${r.status === "beklemede" ? "#FFF8E6" : r.status === "inceleniyor" ? "#E3F2FD" : "#E6F7ED"};color:${r.status === "beklemede" ? "#E8A317" : r.status === "inceleniyor" ? "#0288D1" : "#0D9E4F"};padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;">${getStatusLabel(r.status)}</span>
-              <span style="background:${critColor}20;color:${critColor};padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;">${getCriticalityLabel(r.criticality)}</span>
-            </div>
-          </div>
-        `);
-          });
-
-          state.mapInstance = map;
         }, 100);
       }
 
-      // ==================== EVENT BINDING ====================
+      // ==================== MODALS ====================
+      function renderDetailModal() {
+        const r = state.selectedReport;
+        if (!r) return "";
+        return `<div class="modal-overlay" id="modal-overlay"><div class="modal">
+    <div class="modal-header"><div class="modal-title">Bildirim #${r.id}</div><button class="modal-close" id="modal-close">✕</button></div>
+    <div class="modal-body">
+      <img src="${r.image}" class="modal-image" onerror="this.style.display='none'">
+      <div class="modal-info-grid">
+        <div class="modal-info-item"><div class="modal-info-label">Kategori</div><div class="modal-info-value">${r.categoryLabel}</div></div>
+        <div class="modal-info-item"><div class="modal-info-label">Konum</div><div class="modal-info-value">${r.address}</div></div>
+        <div class="modal-info-item"><div class="modal-info-label">Aciliyet</div><div class="modal-info-value"><span class="badge badge-${r.criticality}">${getCriticalityLabel(r.criticality)}</span></div></div>
+        <div class="modal-info-item"><div class="modal-info-label">Güven Skoru</div><div class="modal-info-value">${renderConfidence(r.confidence)}</div></div>
+      </div>
+      <div class="modal-section-title">Açıklama</div><div class="modal-desc">${r.description}</div>
+      <div class="modal-section-title">Durum</div>
+      <select class="modal-status-select" id="modal-status"><option value="beklemede" ${r.status === "beklemede" ? "selected" : ""}>⏳ Beklemede</option><option value="inceleniyor" ${r.status === "inceleniyor" ? "selected" : ""}>🔍 İnceleniyor</option><option value="cozuldu" ${r.status === "cozuldu" ? "selected" : ""}>✅ Çözüldü</option></select>
+      <div class="modal-section-title">Not</div>
+      <textarea class="modal-textarea" id="modal-resolution" placeholder="Not ekleyin...">${r.resolution || ""}</textarea>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" id="modal-cancel-btn">İptal</button><button class="btn-save" id="modal-save-btn">Kaydet</button></div>
+  </div></div>`;
+      }
+
+      function renderDeleteModal() {
+        const r = state.reports.find((r) => r.id === state.deleteTargetId);
+        if (!r) return "";
+        return `<div class="modal-overlay" id="delete-overlay"><div class="modal" style="width:400px;">
+    <div class="modal-header"><div class="modal-title">Bildirimi Sil</div><button class="modal-close" id="delete-close">✕</button></div>
+    <div class="modal-body"><div class="delete-confirm"><div class="delete-icon">🗑️</div><div style="font-size:16px;font-weight:700;margin-bottom:8px;">Emin misiniz?</div><div style="font-size:14px;color:var(--text-secondary);">"${r.description.substring(0, 60)}..." kalıcı olarak silinecek.</div></div></div>
+    <div class="modal-footer"><button class="btn-cancel" id="delete-cancel-btn">İptal</button><button class="btn-delete-confirm" id="delete-confirm-btn">Sil</button></div>
+  </div></div>`;
+      }
+
+      function renderReviewModal() {
+        const r = state.selectedReport;
+        if (!r) return "";
+        const isReject = state._reviewAction === "reject";
+        const isCorrect = state._reviewAction === "correct";
+        return `<div class="modal-overlay" id="review-overlay"><div class="modal">
+    <div class="modal-header"><div class="modal-title">${isReject ? "❌ Raporu Reddet" : isCorrect ? "✏️ Raporu Düzelt" : "📋 Rapor İnceleme"}</div><button class="modal-close" id="review-close">✕</button></div>
+    <div class="modal-body">
+      <img src="${r.image}" class="modal-image" onerror="this.style.display='none'">
+      <div class="modal-desc">${r.description}</div>
+      <div class="modal-info-grid">
+        <div class="modal-info-item"><div class="modal-info-label">AI Kategorisi</div><div class="modal-info-value">${r.categoryLabel}</div></div>
+        <div class="modal-info-item"><div class="modal-info-label">AI Güven Skoru</div><div class="modal-info-value">${renderConfidence(r.confidence)}</div></div>
+      </div>
+      ${
+        isCorrect
+          ? `
+        <div class="modal-section-title">Doğru Kategori</div>
+        <select class="modal-status-select" id="review-category"><option value="road_damage">Yol Hasarı</option><option value="sidewalk_damage">Kaldırım Hasarı</option><option value="waste">Çöp / Atık</option><option value="pollution">Çevre Kirliliği</option><option value="green_space">Yeşil Alan</option><option value="lighting">Aydınlatma</option><option value="traffic_sign">Trafik İşareti</option><option value="sewage_water">Kanalizasyon / Su</option><option value="infrastructure">Altyapı</option><option value="vandalism">Vandalizm</option><option value="stray_animal">Başıboş Hayvan</option><option value="natural_disaster">Doğal Afet</option><option value="normal">Normal / Diğer</option></select>
+        <div class="modal-section-title">Doğru Aciliyet</div>
+        <select class="modal-status-select" id="review-criticality"><option value="kritik">Kritik</option><option value="yuksek">Yüksek</option><option value="orta">Orta</option><option value="dusuk">Düşük</option></select>
+      `
+          : ""
+      }
+      ${isReject ? `<div class="modal-section-title">Ret Sebebi (Zorunlu)</div><textarea class="modal-textarea" id="review-reason" placeholder="Bu rapor neden reddediliyor?"></textarea>` : ""}
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="review-cancel-btn">İptal</button>
+      ${isReject ? `<button class="btn-save-reject" id="review-confirm-btn">Reddet</button>` : ""}
+      ${isCorrect ? `<button class="btn-save-approve" id="review-confirm-btn">Düzelt ve Onayla</button>` : ""}
+    </div>
+  </div></div>`;
+      }
+
+      function renderForwardModal() {
+        const r = state.selectedReport;
+        if (!r) return "";
+        return `<div class="modal-overlay" id="forward-overlay"><div class="modal">
+    <div class="modal-header"><div class="modal-title">⚡ Acil Birime İlet</div><button class="modal-close" id="forward-close">✕</button></div>
+    <div class="modal-body">
+      <img src="${r.image}" class="modal-image" onerror="this.style.display='none'">
+      <div class="modal-info-grid">
+        <div class="modal-info-item"><div class="modal-info-label">Kategori</div><div class="modal-info-value">${r.categoryLabel}</div></div>
+        <div class="modal-info-item"><div class="modal-info-label">Aciliyet</div><div class="modal-info-value"><span class="badge badge-${r.criticality}">${getCriticalityLabel(r.criticality)}</span></div></div>
+      </div>
+      <div class="modal-desc">${r.description}</div>
+      <div class="modal-section-title">İlgili Belediye Birimi</div>
+      <select class="modal-unit-select" id="forward-unit">${MUNICIPAL_UNITS.map((u) => `<option value="${u.id}">${u.label}</option>`).join("")}</select>
+      <div class="modal-section-title">Müdahale Notu</div>
+      <textarea class="modal-textarea" id="forward-note" placeholder="Tehlike türü, gerekli ekipman, tahmini etki alanı..."></textarea>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" id="forward-cancel-btn">İptal</button><button class="btn-save-emergency" id="forward-confirm-btn">⚡ Acil İlet</button></div>
+  </div></div>`;
+      }
+
+      // ==================== EVENTS ====================
       function bindEvents() {
-        // Nav tabs
-        document.querySelectorAll(".nav-tab").forEach((tab) => {
-          tab.addEventListener("click", () => {
-            state.activeTab = tab.dataset.tab;
+        // Logout
+        const logout = document.getElementById("logout-btn");
+        if (logout)
+          logout.addEventListener("click", () => {
+            state.loggedIn = false;
+            state.currentRole = "";
             render();
           });
-        });
+
+        // Tabs
+        document.querySelectorAll(".nav-tab").forEach((t) =>
+          t.addEventListener("click", () => {
+            state.activeTab = t.dataset.tab;
+            render();
+          }),
+        );
 
         // Filters
-        const filterStatus = document.getElementById("filter-status");
-        if (filterStatus) {
-          filterStatus.addEventListener("change", (e) => {
-            state.filterStatus = e.target.value;
-            render();
-          });
-        }
-
-        const filterCategory = document.getElementById("filter-category");
-        if (filterCategory) {
-          filterCategory.addEventListener("change", (e) => {
-            state.filterCategory = e.target.value;
-            render();
-          });
-        }
-
-        const filterCriticality = document.getElementById("filter-criticality");
-        if (filterCriticality) {
-          filterCriticality.addEventListener("change", (e) => {
-            state.filterCriticality = e.target.value;
-            render();
-          });
-        }
-
-        const filterSearch = document.getElementById("filter-search");
-        if (filterSearch) {
-          filterSearch.addEventListener("input", (e) => {
+        ["filter-status", "filter-category", "filter-criticality"].forEach(
+          (id) => {
+            const el = document.getElementById(id);
+            if (el)
+              el.addEventListener("change", (e) => {
+                state[
+                  {
+                    "filter-status": "filterStatus",
+                    "filter-category": "filterCategory",
+                    "filter-criticality": "filterCriticality",
+                  }[id]
+                ] = e.target.value;
+                render();
+              });
+          },
+        );
+        const search = document.getElementById("filter-search");
+        if (search)
+          search.addEventListener("input", (e) => {
             state.searchQuery = e.target.value;
             render();
-            // Re-focus search after render
-            const newSearch = document.getElementById("filter-search");
-            if (newSearch) {
-              newSearch.focus();
-              newSearch.selectionStart = newSearch.selectionEnd =
-                newSearch.value.length;
+            const s = document.getElementById("filter-search");
+            if (s) {
+              s.focus();
+              s.selectionStart = s.selectionEnd = s.value.length;
             }
           });
-        }
 
-        // View detail buttons
-        document.querySelectorAll("[data-view]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const report = state.reports.find((r) => r.id === btn.dataset.view);
-            if (report) {
-              state.selectedReport = { ...report };
+        // View
+        document.querySelectorAll("[data-view]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const r = state.reports.find((r) => r.id === b.dataset.view);
+            if (r) {
+              state.selectedReport = { ...r };
               state.showDetailModal = true;
               render();
             }
-          });
-        });
+          }),
+        );
 
-        // Delete buttons
-        document.querySelectorAll("[data-delete]").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
+        // Delete
+        document.querySelectorAll("[data-delete]").forEach((b) =>
+          b.addEventListener("click", (e) => {
             e.stopPropagation();
-            state.deleteTargetId = btn.dataset.delete;
+            state.deleteTargetId = b.dataset.delete;
             state.showDeleteModal = true;
             render();
-          });
-        });
+          }),
+        );
 
-        // Modal events
-        const modalClose = document.getElementById("modal-close");
-        const modalCancel = document.getElementById("modal-cancel-btn");
-        const modalSave = document.getElementById("modal-save-btn");
-        const modalOverlay = document.getElementById("modal-overlay");
+        // Review actions
+        document.querySelectorAll("[data-review-approve]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const idx = state.reports.findIndex(
+              (r) => r.id === b.dataset.reviewApprove,
+            );
+            if (idx !== -1) {
+              state.reports[idx].reviewStatus = "approved";
+              render();
+            }
+          }),
+        );
+        document.querySelectorAll("[data-review-correct]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const r = state.reports.find(
+              (r) => r.id === b.dataset.reviewCorrect,
+            );
+            if (r) {
+              state.selectedReport = { ...r };
+              state._reviewAction = "correct";
+              state.showReviewModal = true;
+              render();
+            }
+          }),
+        );
+        document.querySelectorAll("[data-review-reject]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const r = state.reports.find(
+              (r) => r.id === b.dataset.reviewReject,
+            );
+            if (r) {
+              state.selectedReport = { ...r };
+              state._reviewAction = "reject";
+              state.showReviewModal = true;
+              render();
+            }
+          }),
+        );
 
-        if (modalClose) modalClose.addEventListener("click", closeDetailModal);
-        if (modalCancel)
-          modalCancel.addEventListener("click", closeDetailModal);
-        if (modalOverlay)
-          modalOverlay.addEventListener("click", (e) => {
-            if (e.target === modalOverlay) closeDetailModal();
-          });
+        // Forward
+        document.querySelectorAll("[data-forward]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const r = state.reports.find((r) => r.id === b.dataset.forward);
+            if (r) {
+              state.selectedReport = { ...r };
+              state.showForwardModal = true;
+              render();
+            }
+          }),
+        );
 
-        if (modalSave) {
-          modalSave.addEventListener("click", () => {
-            const newStatus = document.getElementById("modal-status").value;
-            const newResolution =
-              document.getElementById("modal-resolution").value;
+        // Detail modal
+        bindModalEvents(
+          "modal",
+          () => {
+            const s = document.getElementById("modal-status").value;
+            const n = document.getElementById("modal-resolution").value;
             const idx = state.reports.findIndex(
               (r) => r.id === state.selectedReport.id,
             );
             if (idx !== -1) {
-              state.reports[idx].status = newStatus;
-              state.reports[idx].resolution = newResolution;
+              state.reports[idx].status = s;
+              state.reports[idx].resolution = n;
             }
-            closeDetailModal();
+            state.showDetailModal = false;
+            state.selectedReport = null;
+            render();
+          },
+          () => {
+            state.showDetailModal = false;
+            state.selectedReport = null;
+            render();
+          },
+        );
+
+        // Delete modal
+        const dc = document.getElementById("delete-close"),
+          dca = document.getElementById("delete-cancel-btn"),
+          dco = document.getElementById("delete-confirm-btn"),
+          dov = document.getElementById("delete-overlay");
+        if (dc) dc.addEventListener("click", closeDelete);
+        if (dca) dca.addEventListener("click", closeDelete);
+        if (dov)
+          dov.addEventListener("click", (e) => {
+            if (e.target === dov) closeDelete();
           });
-        }
-
-        // Delete modal events
-        const deleteClose = document.getElementById("delete-close");
-        const deleteCancel = document.getElementById("delete-cancel-btn");
-        const deleteConfirm = document.getElementById("delete-confirm-btn");
-        const deleteOverlay = document.getElementById("delete-overlay");
-
-        if (deleteClose)
-          deleteClose.addEventListener("click", closeDeleteModal);
-        if (deleteCancel)
-          deleteCancel.addEventListener("click", closeDeleteModal);
-        if (deleteOverlay)
-          deleteOverlay.addEventListener("click", (e) => {
-            if (e.target === deleteOverlay) closeDeleteModal();
-          });
-
-        if (deleteConfirm) {
-          deleteConfirm.addEventListener("click", () => {
+        if (dco)
+          dco.addEventListener("click", () => {
             state.reports = state.reports.filter(
               (r) => r.id !== state.deleteTargetId,
             );
-            closeDeleteModal();
+            closeDelete();
           });
-        }
+
+        // Review modal
+        const rc = document.getElementById("review-close"),
+          rca = document.getElementById("review-cancel-btn"),
+          rco = document.getElementById("review-confirm-btn"),
+          rov = document.getElementById("review-overlay");
+        if (rc) rc.addEventListener("click", closeReview);
+        if (rca) rca.addEventListener("click", closeReview);
+        if (rov)
+          rov.addEventListener("click", (e) => {
+            if (e.target === rov) closeReview();
+          });
+        if (rco)
+          rco.addEventListener("click", () => {
+            const idx = state.reports.findIndex(
+              (r) => r.id === state.selectedReport.id,
+            );
+            if (idx !== -1) {
+              if (state._reviewAction === "reject") {
+                const reason = document.getElementById("review-reason").value;
+                if (!reason.trim()) {
+                  alert("Ret sebebi zorunludur.");
+                  return;
+                }
+                state.reports[idx].reviewStatus = "rejected";
+                state.reports[idx].rejectReason = reason;
+              }
+              if (state._reviewAction === "correct") {
+                const cat = document.getElementById("review-category").value;
+                const crit =
+                  document.getElementById("review-criticality").value;
+                const labels = {
+                  road_damage: "Yol Hasarı",
+                  sidewalk_damage: "Kaldırım Hasarı",
+                  waste: "Çöp / Atık",
+                  pollution: "Çevre Kirliliği",
+                  green_space: "Yeşil Alan",
+                  lighting: "Aydınlatma",
+                  traffic_sign: "Trafik İşareti",
+                  sewage_water: "Kanalizasyon / Su",
+                  infrastructure: "Altyapı",
+                  vandalism: "Vandalizm",
+                  stray_animal: "Başıboş Hayvan",
+                  natural_disaster: "Doğal Afet",
+                  normal: "Normal / Diğer",
+                };
+                state.reports[idx].category = cat;
+                state.reports[idx].categoryLabel = labels[cat] || cat;
+                state.reports[idx].criticality = crit;
+                state.reports[idx].reviewStatus = "corrected";
+              }
+            }
+            closeReview();
+          });
+
+        // Forward modal
+        const fc = document.getElementById("forward-close"),
+          fca = document.getElementById("forward-cancel-btn"),
+          fco = document.getElementById("forward-confirm-btn"),
+          fov = document.getElementById("forward-overlay");
+        if (fc) fc.addEventListener("click", closeForward);
+        if (fca) fca.addEventListener("click", closeForward);
+        if (fov)
+          fov.addEventListener("click", (e) => {
+            if (e.target === fov) closeForward();
+          });
+        if (fco)
+          fco.addEventListener("click", () => {
+            const unit = document.getElementById("forward-unit").value;
+            const note = document.getElementById("forward-note").value;
+            if (!note.trim()) {
+              alert("Müdahale notu zorunludur.");
+              return;
+            }
+            const idx = state.reports.findIndex(
+              (r) => r.id === state.selectedReport.id,
+            );
+            if (idx !== -1) {
+              state.reports[idx].forwardedUnit = unit;
+              state.reports[idx].forwardNote = note;
+              state.reports[idx].forwardStatus = "iletildi";
+              state.reports[idx].status = "inceleniyor";
+            }
+            closeForward();
+          });
       }
 
-      function closeDetailModal() {
-        state.showDetailModal = false;
-        state.selectedReport = null;
-        render();
+      function bindModalEvents(prefix, onSave, onClose) {
+        const c = document.getElementById(prefix + "-close"),
+          ca = document.getElementById(prefix + "-cancel-btn"),
+          s = document.getElementById(prefix + "-save-btn"),
+          ov = document.getElementById(prefix + "-overlay");
+        if (c) c.addEventListener("click", onClose);
+        if (ca) ca.addEventListener("click", onClose);
+        if (ov)
+          ov.addEventListener("click", (e) => {
+            if (e.target === ov) onClose();
+          });
+        if (s) s.addEventListener("click", onSave);
       }
 
-      function closeDeleteModal() {
+      function closeDelete() {
         state.showDeleteModal = false;
         state.deleteTargetId = null;
+        render();
+      }
+      function closeReview() {
+        state.showReviewModal = false;
+        state.selectedReport = null;
+        state._reviewAction = null;
+        render();
+      }
+      function closeForward() {
+        state.showForwardModal = false;
+        state.selectedReport = null;
         render();
       }
 
